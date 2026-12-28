@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d3a">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>আমাদের কথা ❤️</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --teal:#0b3d3a;--teal2:#0e5a52;--green:#1faa59;--own:#d9f7c4;--bg:#ece5dd;
+  --card:#ffffff;--text:#17201d;--muted:#6b7a75;--line:#d8e2de;--rose:#e91e63;
+  --shadow:0 10px 30px rgba(0,0,0,.18);
+}
+body.dark{--bg:#0b141a;--card:#1f2c34;--text:#e9edef;--muted:#8696a0;--line:#2a3942;--own:#005c4b}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+button{font-family:inherit;cursor:pointer;border:0}
+input,textarea{font-family:inherit}
+.hidden{display:none!important}
+
+/* ---------- Setup / Login ---------- */
+#setup{position:fixed;inset:0;overflow-y:auto;background:linear-gradient(165deg,#2b0a1e,#7b1e4d 48%,#0e5a52);display:flex;align-items:flex-start;justify-content:center;padding:22px 14px 40px}
+.setupCard{width:100%;max-width:430px;background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:26px 22px 22px;margin-top:4vh}
+.logoHeart{animation:heartbeat 1.6s ease-in-out infinite;width:76px;height:76px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(145deg,#ff5c8a,#e91e63);display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 8px 22px rgba(233,30,99,.4)}
+.setupCard h1{margin:0;text-align:center;font-size:30px}
+.setupCard .sub{text-align:center;color:var(--muted);margin:6px 0 20px;font-size:14.5px;line-height:1.5}
+label.lbl{display:block;font-size:13.5px;font-weight:700;margin:15px 0 7px;color:var(--muted)}
+.inp{width:100%;padding:13px 14px;border:1.6px solid var(--line);border-radius:13px;font-size:16px;background:var(--card);color:var(--text);outline:none}
+.inp:focus{border-color:var(--green)}
+.roleRow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.roleBtn{padding:15px 8px;border-radius:15px;border:2px solid var(--line);background:var(--card);color:var(--text);font-size:16.5px;font-weight:700}
+.roleBtn small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:3px}
+.roleBtn.sel{border-color:var(--green);background:#e7f8ee;color:#0b3d3a}
+body.dark .roleBtn.sel{background:#0d3b33;color:#e9edef}
+.bigBtn{width:100%;margin-top:22px;padding:15px;border-radius:15px;background:linear-gradient(135deg,#1faa59,#128c7e);color:#fff;font-size:17.5px;font-weight:800;box-shadow:0 8px 20px rgba(18,140,126,.35)}
+.bigBtn:active{transform:scale(.985)}
+.note{font-size:12.8px;color:var(--muted);line-height:1.6;margin-top:14px;text-align:center}
+.err{color:#d32f2f;font-size:13.5px;font-weight:600;margin-top:10px;text-align:center;min-height:18px}
+
+/* ---------- Chat layout ---------- */
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+header{background:linear-gradient(120deg,#5e1738,#0b3d3a 62%,var(--teal2));color:#fff;padding:10px 12px calc(10px);display:flex;align-items:center;gap:11px;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:5}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#ff5c8a,#e91e63);display:flex;align-items:center;justify-content:center;font-size:23px;flex:0 0 auto;position:relative}
+.avatar .dot{position:absolute;right:0;bottom:1px;width:13px;height:13px;border-radius:50%;background:#9e9e9e;border:2.4px solid var(--teal)}
+.avatar .dot.on{background:#25d366}
+.hInfo{flex:1;min-width:0}
+.hInfo .nm{font-size:18.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hInfo .st{font-size:13px;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hBtn{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.hBtn:active{background:rgba(255,255,255,.3)}
+#demoBanner{background:#fff3cd;color:#664d03;font-size:13.5px;font-weight:600;text-align:center;padding:8px 12px;line-height:1.45}
+body.dark #demoBanner{background:#4a3d12;color:#ffe08a}
+#msgs{flex:1;overflow-y:auto;padding:14px 10px 8px;background:
+  radial-gradient(circle at 15% 20%,rgba(18,140,126,.07) 0 90px,transparent 91px),
+  radial-gradient(circle at 85% 75%,rgba(233,30,99,.06) 0 110px,transparent 111px),var(--bg)}
+.dayChip{text-align:center;margin:10px 0}
+.dayChip span{background:var(--card);color:var(--muted);font-size:12.5px;font-weight:700;padding:5px 13px;border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.row{display:flex;margin:3px 0}
+.row.me{justify-content:flex-end}
+.bub{max-width:min(78%,430px);padding:8px 11px 6px;border-radius:13px;background:var(--card);box-shadow:0 1px 2.5px rgba(0,0,0,.18);font-size:16.5px;line-height:1.45;word-break:break-word;position:relative}
+.row.me .bub{background:var(--own);border-top-right-radius:3px}
+.row.other .bub{border-top-left-radius:3px}
+.bub img.ph{max-width:100%;border-radius:9px;display:block;cursor:pointer}
+.bub audio{width:230px;max-width:62vw;height:40px}
+.meta{font-size:11.5px;color:var(--muted);text-align:right;margin-top:2px;user-select:none}
+.meta .tick{font-weight:800;letter-spacing:-2.5px;margin-left:4px}
+.meta .tick.seen{color:#1da1f2}
+.empty{text-align:center;color:var(--muted);margin-top:16vh;font-size:16px;line-height:1.8;padding:0 26px}
+.empty .big{font-size:52px}
+#typingBar{padding:2px 16px 5px;font-size:13.5px;color:var(--teal2);font-weight:700;min-height:22px;background:var(--bg)}
+body.dark #typingBar{color:#25d366}
+
+/* composer */
+#composer{display:flex;align-items:flex-end;gap:7px;padding:7px 8px calc(8px + env(safe-area-inset-bottom));background:transparent}
+.compBox{flex:1;display:flex;align-items:flex-end;background:var(--card);border-radius:26px;box-shadow:0 1px 4px rgba(0,0,0,.2);padding:4px 6px}
+#txt{flex:1;border:0;outline:none;resize:none;font-size:16.5px;max-height:120px;padding:9px 6px;background:transparent;color:var(--text)}
+.cBtn{width:42px;height:42px;border-radius:50%;background:transparent;font-size:21px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--muted)}
+#sendBtn{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#1faa59,#128c7e);color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(18,140,126,.45);flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+#sendBtn.rec{background:linear-gradient(135deg,#ef5350,#c62828);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.09)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}18%{transform:scale(1.09)}36%{transform:scale(1)}54%{transform:scale(1.07)}}
+.hearts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hearts span{position:absolute;bottom:-40px;font-size:22px;opacity:.55;animation:floatUp 9s linear infinite}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(28deg);opacity:0}}
+.namesLine{text-align:center;font-size:19px;font-weight:800;color:#c2185b;margin:2px 0 4px}
+body.dark .namesLine{color:#ff7aa8}
+#emojiBar{display:flex;gap:2px;overflow-x:auto;padding:6px 10px;background:var(--card);border-top:1px solid var(--line)}
+#emojiBar button{background:none;font-size:25px;padding:4px 5px;border-radius:9px}
+
+/* ---------- Call ---------- */
+#callScreen{position:fixed;inset:0;background:#07181a;z-index:50;display:flex;flex-direction:column;color:#fff}
+#remoteVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#07181a}
+#localVideo{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));width:104px;height:148px;object-fit:cover;border-radius:15px;border:2px solid rgba(255,255,255,.75);box-shadow:var(--shadow);background:#123;z-index:3}
+.callTop{position:relative;z-index:2;text-align:center;padding:calc(34px + env(safe-area-inset-top)) 20px 0;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.callAvatar{width:104px;height:104px;margin:0 auto 13px;border-radius:50%;background:linear-gradient(145deg,#ff5c8a,#e91e63);display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.callTop .cn{font-size:27px;font-weight:800}
+.callTop .cs{font-size:15.5px;opacity:.92;margin-top:5px}
+.callBtns{position:relative;z-index:2;margin-top:auto;display:flex;justify-content:center;gap:16px;padding:22px 12px calc(30px + env(safe-area-inset-bottom))}
+.cb{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.cb.off{background:#fff;color:#222}
+.cb.end{background:#e53935;width:70px;height:70px;font-size:29px;transform:rotate(135deg)}
+.cb.accept{background:#1faa59;width:70px;height:70px;font-size:29px;animation:pulse 1s infinite}
+
+/* ---------- Modals / toast ---------- */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);color:var(--text);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto}
+.sheet h2{margin:0 0 6px;font-size:20px}
+.sheet p{color:var(--muted);font-size:14px;line-height:1.6}
+.sBtn{width:100%;padding:14px;border-radius:13px;background:#eef4f2;color:#0b3d3a;font-size:15.5px;font-weight:700;margin-top:10px;text-align:left}
+body.dark .sBtn{background:#2a3942;color:#e9edef}
+.sBtn.danger{background:#fdecec;color:#b71c1c}
+body.dark .sBtn.danger{background:#3d2226;color:#ff9e9e}
+#imgViewer{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:70;display:flex;align-items:center;justify-content:center}
+#imgViewer img{max-width:100%;max-height:100%}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#17201d;color:#fff;padding:11px 18px;border-radius:24px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:90vw;text-align:center;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#msgs,#callScreen,#imgViewer{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bub img.ph{-webkit-user-drag:none;pointer-events:auto}
+body.privacyBlur #msgs,body.privacyBlur #composer{filter:blur(14px)}
+#lockScreen{position:fixed;inset:0;z-index:80;background:linear-gradient(160deg,#062e2b,#0e5a52);display:flex;align-items:center;justify-content:center;padding:20px}
+.lockCard{background:var(--card);border-radius:24px;padding:28px 24px;width:100%;max-width:340px;text-align:center;box-shadow:var(--shadow)}
+.lockCard .lk{font-size:46px}
+.lockCard h2{margin:8px 0 4px}
+.lockCard p{color:var(--muted);font-size:14px;margin:0 0 16px}
+#pinInput{text-align:center;font-size:26px;letter-spacing:10px}
+@media(min-width:760px){#msgs{padding-left:18%;padding-right:18%}#composer{padding-left:18%;padding-right:18%}}
+</style>
+</head>
+<body>
+
+<!-- ===== Setup ===== -->
+<div id="setup">
+  <div class="hearts"><span style="left:6%;animation-delay:0s">❤️</span><span style="left:18%;animation-delay:2.4s;font-size:16px">💕</span><span style="left:82%;animation-delay:1.2s">💖</span><span style="left:92%;animation-delay:3.6s;font-size:17px">❤️</span><span style="left:70%;animation-delay:5s;font-size:15px">💗</span><span style="left:30%;animation-delay:6.2s;font-size:15px">💕</span></div>
+  <div class="setupCard" style="position:relative">
+    <div class="logoHeart">❤️</div>
+    <h1>আমাদের কথা</h1>
+    <div class="namesLine">Shadhin ❤️ Rojoni</div>
+    <div class="sub">শুধু তুমি আর আমি — আমাদের নিজের<br>চ্যাট, ছবি আর ভিডিও কল 💑</div>
+
+    <label class="lbl">তুমি কে?</label>
+    <div class="roleRow">
+      <button type="button" class="roleBtn" id="roleHusband">🤵 Shadhin<small>আমি</small></button>
+      <button type="button" class="roleBtn" id="roleWife">👰 Rojoni<small>আমার বউ</small></button>
+    </div>
+
+    <label class="lbl">তোমার নাম</label>
+    <input class="inp" id="myName" placeholder="নাম লেখো" autocomplete="name">
+
+    <label class="lbl">গোপন কোড (দুই ফোনে একই কোড)</label>
+    <input class="inp" id="secretCode" type="password" placeholder="যেমন: amader1234" autocomplete="off">
+
+    <input class="inp hidden" id="fbLink" type="hidden" autocomplete="off">
+
+    <div class="err" id="setupErr"></div>
+    <button class="bigBtn" id="startBtn">শুরু করো ❤️</button>
+    <div class="note">💑 এই অ্যাপ শুধু Shadhin আর Rojoni-র জন্য।<br>গোপন কোড কাউকে দিও না।</div>
+  </div>
+</div>
+
+<!-- ===== Chat ===== -->
+<div id="app" class="hidden">
+  <header>
+    <div class="avatar">❤️<span class="dot" id="onlineDot"></span></div>
+    <div class="hInfo">
+      <div class="nm" id="otherName">Rojoni ❤️</div>
+      <div class="st" id="otherStatus">অফলাইন</div>
+    </div>
+    <button class="hBtn" id="audioCallBtn" title="অডিও কল">📞</button>
+    <button class="hBtn" id="videoCallBtn" title="ভিডিও কল">🎥</button>
+    <button class="hBtn" id="menuBtn" title="সেটিংস">⋮</button>
+  </header>
+  <div id="demoBanner" class="hidden">⚠️ Firebase লিংক দেওয়া নাই — এখন শুধু ডিজাইন টেস্ট, মেসেজ বউয়ের কাছে যাবে না।</div>
+  <div id="msgs"></div>
+  <div id="typingBar"></div>
+  <div id="emojiBar" class="hidden"></div>
+  <div id="composer">
+    <div class="compBox">
+      <button class="cBtn" id="emojiBtn">😊</button>
+      <textarea id="txt" rows="1" placeholder="মেসেজ লেখো..."></textarea>
+      <button class="cBtn" id="photoBtn" title="ছবি পাঠাও">📷</button>
+      <input type="file" id="photoInput" accept="image/*" class="hidden">
+    </div>
+    <button id="sendBtn" title="পাঠাও">🎤</button>
+  </div>
+</div>
+
+<!-- ===== Call ===== -->
+<div id="callScreen" class="hidden">
+  <video id="remoteVideo" autoplay playsinline></video>
+  <video id="localVideo" autoplay playsinline muted></video>
+  <div class="callTop" id="callTop">
+    <div class="callAvatar">❤️</div>
+    <div class="cn" id="callName">Rojoni ❤️</div>
+    <div class="cs" id="callStatus">কল হচ্ছে...</div>
+  </div>
+  <div class="callBtns" id="callBtns">
+    <button class="cb" id="muteBtn" title="মিউট">🎤</button>
+    <button class="cb" id="camBtn" title="ক্যামেরা">🎥</button>
+    <button class="cb" id="flipBtn" title="সামনে / পিছনের ক্যামেরা">🔄</button>
+    <button class="cb hidden" id="flashBtn" title="ফ্ল্যাশ">🔦</button>
+    <button class="cb end" id="endBtn" title="কল কাটো">📞</button>
+  </div>
+  <div class="callBtns hidden" id="incomingBtns">
+    <button class="cb end" id="rejectBtn" title="কাটো">📞</button>
+    <button class="cb accept" id="acceptBtn" title="ধরো">📞</button>
+  </div>
+</div>
+
+<!-- ===== App Lock ===== -->
+<div id="lockScreen" class="hidden">
+  <div class="lockCard">
+    <div class="lk">🔒</div>
+    <h2>আমাদের কথা</h2>
+    <p>PIN দিয়ে খোলো</p>
+    <input class="inp" id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••">
+    <div class="err" id="pinErr"></div>
+    <button class="bigBtn" id="pinBtn">খোলো ❤️</button>
+  </div>
+</div>
+
+<!-- ===== Settings ===== -->
+<div class="modal hidden" id="settingsModal">
+  <div class="sheet">
+    <h2>⚙️ সেটিংস</h2>
+    <p id="setInfo"></p>
+    <button class="sBtn" id="installBtn">📲 অ্যাপ ইনস্টল করো (হোম স্ক্রিনে)</button>
+    <button class="sBtn" id="notifBtn">🔔 নোটিফিকেশন চালু করো</button>
+    <button class="sBtn" id="darkBtn">🌙 ডার্ক / লাইট মোড</button>
+    <button class="sBtn" id="lockBtn">🔒 অ্যাপ লক PIN বসাও / বদলাও</button>
+    <button class="sBtn danger" id="clearChatBtn">🗑️ সব চ্যাট মুছে ফেলো (দুই ফোন থেকেই)</button>
+    <button class="sBtn" id="copyRulesBtn">🔐 Firebase Rules কপি করো</button>
+    <button class="sBtn danger" id="logoutBtn">🚪 লগআউট (কোড বদলাতে)</button>
+    <button class="sBtn" id="closeSettings">বন্ধ করো</button>
+  </div>
+</div>
+
+<div id="imgViewer" class="hidden"><img id="imgViewerImg" alt=""></div>
+<div id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+"use strict";
+/* ============================================================
+   ❤️ আমাদের কথা — Private Couple App
+   Firebase link ekhane bosbe (ekhon FAKA rakha ache).
+   Link dile sudhu niche databaseURL-te bosiye dilei hobe.
+   App-er setup screen thekeo link paste kora jay.
+============================================================ */
+const FIREBASE_CONFIG = {
+  databaseURL: "https://amader-kotha-e45da-default-rtdb.firebaseio.com"
+};
+const APP_VERSION = "1.2";
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem("ak_"+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k,v){ try{ localStorage.setItem("ak_"+k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem("ak_"+k);}catch(e){} }
+};
+let toastTimer=null;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),3200); }
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmtTime(ts){ const d=new Date(ts); let h=d.getHours(),m=String(d.getMinutes()).padStart(2,"0");
+  const ap=h>=12?"PM":"AM"; h=h%12||12; return h+":"+m+" "+ap; }
+function dayLabel(ts){ const d=new Date(ts),n=new Date();
+  const same=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+  if(same(d,n))return "আজ"; const y=new Date(n); y.setDate(n.getDate()-1);
+  if(same(d,y))return "গতকাল";
+  return d.toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"}); }
+async function sha256(text){ const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join(""); }
+function beep(freq,dur){ try{ const ctx=beep.ctx||(beep.ctx=new (window.AudioContext||window.webkitAudioContext)());
+  const o=ctx.createOscillator(),g=ctx.createGain(); o.frequency.value=freq||880; o.type="sine";
+  g.gain.setValueAtTime(.12,ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+(dur||.18));
+  o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+(dur||.18)); }catch(e){} }
+
+/* ---------- State ---------- */
+let me=null;            // {role:'husband'|'wife', name, code, fb}
+let db=null, roomRef=null, roomId=null, demoMode=false;
+let messages=new Map(); // id -> msg
+let otherOnline=false, otherNameCache="", firstLoad=true;
+const otherRole=()=> me.role==="husband" ? "wife" : "husband";
+const otherDefaultName=()=> me.role==="husband" ? "Rojoni ❤️" : "Shadhin ❤️";
+
+/* ---------- Setup screen ---------- */
+let selRole=store.get("role","");
+function paintRole(){
+  $("roleHusband").classList.toggle("sel",selRole==="husband");
+  $("roleWife").classList.toggle("sel",selRole==="wife");
+  if(selRole==="husband" && !$("myName").value) $("myName").value="Shadhin";
+  if(selRole==="wife" && !$("myName").value) $("myName").value="Rojoni";
+}
+$("roleHusband").onclick=()=>{selRole="husband";paintRole();};
+$("roleWife").onclick=()=>{selRole="wife";paintRole();};
+paintRole();
+$("myName").value=store.get("name","");
+$("secretCode").value=store.get("code","");
+$("fbLink").value=store.get("fb","")||FIREBASE_CONFIG.databaseURL||"";
+if(store.get("dark",false)) document.body.classList.add("dark");
+
+$("startBtn").onclick=async()=>{
+  const name=$("myName").value.trim(), code=$("secretCode").value.trim();
+  let fb=$("fbLink").value.trim().replace(/\/+$/,"");
+  if(!selRole){ $("setupErr").textContent="আগে বলো তুমি কে — আমি, নাকি আমার বউ?"; return; }
+  if(!name){ $("setupErr").textContent="তোমার নাম লেখো।"; return; }
+  if(code.length<4){ $("setupErr").textContent="গোপন কোড কমপক্ষে ৪ অক্ষরের দাও। দুই ফোনে একই কোড দিতে হবে।"; return; }
+  if(fb && !/^https:\/\/.+/.test(fb)){ $("setupErr").textContent="Firebase লিংকটা ঠিক মনে হচ্ছে না — https:// দিয়ে শুরু হতে হবে।"; return; }
+  me={role:selRole,name,code,fb};
+  store.set("role",selRole); store.set("name",name); store.set("code",code); store.set("fb",fb);
+  $("setupErr").textContent="খুলছে...";
+  try{ await enterApp(); }
+  catch(e){ console.error(e); $("setupErr").textContent="সমস্যা হয়েছে: "+(e.message||e); }
+};
+
+/* ---------- Enter app ---------- */
+async function enterApp(){
+  await checkLock();
+  demoMode=!me.fb;
+  roomId=(await sha256("amader-kotha::"+me.code)).slice(0,40);
+  $("setup").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("demoBanner").classList.toggle("hidden",!demoMode);
+  $("otherName").textContent=otherDefaultName();
+  $("callName").textContent=otherDefaultName();
+  buildEmojiBar();
+  if(demoMode){
+    $("otherStatus").textContent="ডেমো মোড";
+    renderMessages();
+    toast("ডিজাইন টেস্ট মোড — Firebase লিংক দিলে লাইভ হবে");
+    return;
+  }
+  if(!firebase.apps.length) firebase.initializeApp({databaseURL:me.fb});
+  db=firebase.database();
+  roomRef=db.ref("rooms/"+roomId);
+  listenPresence(); listenMessages(); listenCall();
+  roomRef.child("profile/"+me.role).set({name:me.name,ts:Date.now()});
+  roomRef.child("profile/"+otherRole()).on("value",s=>{
+    const v=s.val(); if(v&&v.name){ otherNameCache=v.name;
+      $("otherName").textContent=v.name; $("callName").textContent=v.name; }
+  });
+  toast("কানেক্ট হয়েছে ❤️");
+}
+
+/* ---------- Presence + typing ---------- */
+function listenPresence(){
+  const myPres=roomRef.child("presence/"+me.role);
+  const connRef=db.ref(".info/connected");
+  connRef.on("value",s=>{
+    if(s.val()===true){
+      myPres.onDisconnect().set({online:false,typing:false,ts:firebase.database.ServerValue.TIMESTAMP});
+      myPres.set({online:true,typing:false,ts:Date.now()});
+    }
+  });
+  roomRef.child("presence/"+otherRole()).on("value",s=>{
+    const v=s.val()||{};
+    otherOnline=!!v.online;
+    $("onlineDot").classList.toggle("on",otherOnline);
+    $("otherStatus").textContent = v.typing ? "লিখছে..." :
+      otherOnline ? "অনলাইন" :
+      v.ts ? "শেষ দেখা: "+dayLabel(v.ts)+" "+fmtTime(v.ts) : "অফলাইন";
+    $("typingBar").textContent = v.typing ? "✍️ "+(otherNameCache||otherDefaultName())+" লিখছে..." : "";
+  });
+  document.addEventListener("visibilitychange",()=>{
+    if(!roomRef)return;
+    myPres.update({online:document.visibilityState==="visible",ts:Date.now()});
+    if(document.visibilityState==="visible") markSeen();
+  });
+}
+let typingTimer=null;
+function sendTyping(){
+  if(demoMode||!roomRef)return;
+  roomRef.child("presence/"+me.role+"/typing").set(true);
+  clearTimeout(typingTimer);
+  typingTimer=setTimeout(()=>roomRef.child("presence/"+me.role+"/typing").set(false),1800);
+}
+
+/* ---------- Messages ---------- */
+function listenMessages(){
+  const q=roomRef.child("messages").orderByChild("ts").limitToLast(300);
+  q.on("child_added",s=>{ const m=s.val(); if(!m)return; messages.set(s.key,m);
+    appendBubble(s.key,m); afterNewMessage(m); });
+  q.on("child_changed",s=>{ const m=s.val(); if(!m)return; messages.set(s.key,m);
+    const el=document.querySelector('[data-mid="'+s.key+'"] .meta');
+    if(el) el.innerHTML=metaHtml(m); });
+  q.on("child_removed",s=>{ messages.delete(s.key);
+    const el=document.querySelector('[data-mid="'+s.key+'"]'); if(el)el.remove(); });
+  setTimeout(()=>{ firstLoad=false; markSeen(); scrollBottom(false); },1200);
+}
+function afterNewMessage(m){
+  scrollBottom(true);
+  if(m.from!==me.role){
+    markSeen();
+    if(!firstLoad){ beep(990,.15); if(navigator.vibrate)navigator.vibrate(60);
+      if(document.hidden) notify("আমাদের কথা ❤️","নতুন মেসেজ এসেছে"); }
+  }
+}
+function metaHtml(m){
+  let tick="";
+  if(m.from===me.role) tick='<span class="tick'+(m.seen?" seen":"")+'">'+(m.seen?"✓✓":"✓")+"</span>";
+  return fmtTime(m.ts)+tick;
+}
+let lastDay="";
+function bubbleHtml(id,m){
+  let body="";
+  if(m.type==="photo") body='<img class="ph" src="'+m.data+'" alt="ছবি" onclick="viewImg(this.src)">';
+  else if(m.type==="voice") body='<audio controls src="'+m.data+'"></audio>';
+  else body=esc(m.text).replace(/\n/g,"<br>");
+  if(m.caption) body+='<div style="margin-top:5px">'+esc(m.caption)+"</div>";
+  return '<div class="bub">'+body+'<div class="meta">'+metaHtml(m)+"</div></div>";
+}
+function appendBubble(id,m){
+  const box=$("msgs"); const empty=box.querySelector(".empty"); if(empty)empty.remove();
+  const dl=dayLabel(m.ts);
+  if(dl!==lastDay){ lastDay=dl;
+    const chip=document.createElement("div"); chip.className="dayChip";
+    chip.innerHTML="<span>"+esc(dl)+"</span>"; box.appendChild(chip); }
+  const row=document.createElement("div");
+  row.className="row "+(m.from===me.role?"me":"other"); row.dataset.mid=id;
+  row.innerHTML=bubbleHtml(id,m);
+  row.addEventListener("dblclick",()=>{ if(m.from===me.role&&!demoMode&&confirm("এই মেসেজটা মুছে ফেলবে?"))
+    roomRef.child("messages/"+id).remove(); });
+  box.appendChild(row);
+}
+function renderMessages(){
+  const box=$("msgs"); box.innerHTML=""; lastDay="";
+  if(!messages.size){
+    box.innerHTML='<div class="empty"><div class="big">💑</div><b>Shadhin ❤️ Rojoni</b><br>তুমি আছো বলেই প্রতিটা দিন সুন্দর 🌹<br>প্রথম মেসেজটা তুমিই পাঠাও ❤️</div>';
+    return;
+  }
+  [...messages.entries()].sort((a,b)=>a[1].ts-b[1].ts).forEach(([id,m])=>appendBubble(id,m));
+  scrollBottom(false);
+}
+function scrollBottom(smooth){ const box=$("msgs");
+  requestAnimationFrame(()=>box.scrollTo({top:box.scrollHeight,behavior:smooth?"smooth":"auto"})); }
+function markSeen(){
+  if(demoMode||!roomRef||document.hidden)return;
+  const upd={};
+  messages.forEach((m,id)=>{ if(m.from!==me.role&&!m.seen) upd["messages/"+id+"/seen"]=true; });
+  if(Object.keys(upd).length) roomRef.update(upd).catch(()=>{});
+}
+async function sendMessage(m){
+  m.from=me.role; m.name=me.name; m.ts=Date.now(); m.seen=false;
+  if(demoMode){
+    const id="local"+m.ts; messages.set(id,m); appendBubble(id,m); scrollBottom(true);
+    toast("ডেমো মোড — এই মেসেজ শুধু এই ফোনেই আছে");
+    return;
+  }
+  try{ await roomRef.child("messages").push(m); }
+  catch(e){ console.error(e); toast("❌ মেসেজ যায়নি — ইন্টারনেট / Firebase Rules চেক করো"); }
+}
+
+/* ---------- Composer ---------- */
+const txt=$("txt"), sendBtn=$("sendBtn");
+function paintSend(){
+  const has=txt.value.trim().length>0;
+  sendBtn.textContent=recording?"⏹️":has?"➤":"🎤";
+  sendBtn.title=has?"পাঠাও":"ভয়েস রেকর্ড";
+}
+txt.addEventListener("input",()=>{
+  txt.style.height="auto"; txt.style.height=Math.min(txt.scrollHeight,120)+"px";
+  paintSend(); sendTyping();
+});
+txt.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey&&window.innerWidth>760){ e.preventDefault(); doSendText(); }
+});
+function doSendText(){
+  const t=txt.value.trim(); if(!t)return;
+  txt.value=""; txt.style.height="auto"; paintSend();
+  sendMessage({type:"text",text:t});
+}
+sendBtn.onclick=()=>{
+  if(recording){ stopRecording(); return; }
+  if(txt.value.trim()) doSendText(); else startRecording();
+};
+
+/* emoji */
+const EMOJIS=["❤️","😍","🥰","😘","😊","😂","🥺","😢","😴","🤲","🌹","💋","🫂","👍","🙏","😎","🔥","✨","🌙","☀️"];
+function buildEmojiBar(){
+  const bar=$("emojiBar"); if(bar.children.length)return;
+  EMOJIS.forEach(e=>{ const b=document.createElement("button"); b.textContent=e;
+    b.onclick=()=>{ txt.value+=e; paintSend(); txt.focus(); }; bar.appendChild(b); });
+}
+$("emojiBtn").onclick=()=>$("emojiBar").classList.toggle("hidden");
+
+/* photo: compress kore pathano (speed fast thakbe) */
+$("photoBtn").onclick=()=>$("photoInput").click();
+$("photoInput").onchange=async e=>{
+  const file=e.target.files[0]; e.target.value=""; if(!file)return;
+  toast("ছবি তৈরি হচ্ছে...");
+  try{
+    const data=await compressImage(file,1280,.72);
+    await sendMessage({type:"photo",data,caption:txt.value.trim()});
+    txt.value=""; paintSend();
+  }catch(err){ console.error(err); toast("❌ ছবি পাঠানো যায়নি"); }
+};
+function compressImage(file,maxSide,quality){
+  return new Promise((resolve,reject)=>{
+    const img=new Image(); const url=URL.createObjectURL(file);
+    img.onload=()=>{ URL.revokeObjectURL(url);
+      let w=img.naturalWidth,h=img.naturalHeight;
+      const scale=Math.min(1,maxSide/Math.max(w,h)); w=Math.round(w*scale); h=Math.round(h*scale);
+      const c=document.createElement("canvas"); c.width=w; c.height=h;
+      c.getContext("2d").drawImage(img,0,0,w,h);
+      resolve(c.toDataURL("image/jpeg",quality)); };
+    img.onerror=reject; img.src=url;
+  });
+}
+function viewImg(src){ $("imgViewerImg").src=src; $("imgViewer").classList.remove("hidden"); }
+$("imgViewer").onclick=()=>$("imgViewer").classList.add("hidden");
+
+/* voice note */
+let recording=false, mediaRec=null, recChunks=[], recStart=0;
+async function startRecording(){
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recChunks=[]; mediaRec=new MediaRecorder(stream);
+    mediaRec.ondataavailable=e=>{ if(e.data.size)recChunks.push(e.data); };
+    mediaRec.onstop=async()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      recording=false; sendBtn.classList.remove("rec"); paintSend();
+      const secs=(Date.now()-recStart)/1000;
+      if(secs<0.7){ toast("ভয়েস খুব ছোট — আবার বলো"); return; }
+      const blob=new Blob(recChunks,{type:mediaRec.mimeType||"audio/webm"});
+      if(blob.size>900000){ toast("ভয়েস অনেক বড় — ছোট করে পাঠাও"); return; }
+      const data=await blobToDataUrl(blob);
+      sendMessage({type:"voice",data});
+    };
+    mediaRec.start(); recording=true; recStart=Date.now();
+    sendBtn.classList.add("rec"); paintSend();
+    toast("🎤 রেকর্ড হচ্ছে — শেষ হলে ⏹️ চাপ দাও");
+    setTimeout(()=>{ if(recording)stopRecording(); },120000);
+  }catch(e){ toast("মাইক্রোফোনের অনুমতি দাও"); }
+}
+function stopRecording(){ if(mediaRec&&recording) mediaRec.stop(); }
+function blobToDataUrl(blob){ return new Promise((res,rej)=>{
+  const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(blob); }); }
+
+/* ============================================================
+   📞 Audio / Video Call (WebRTC — direct phone-to-phone, fast)
+   Firebase sudhu call signal pathay, kotha/video direct jay.
+============================================================ */
+const ICE_SERVERS=[
+  {urls:"stun:stun.l.google.com:19302"},
+  {urls:"stun:stun1.l.google.com:19302"},
+  {urls:["turn:openrelay.metered.ca:80","turn:openrelay.metered.ca:443","turn:openrelay.metered.ca:443?transport=tcp"],
+   username:"openrelayproject",credential:"openrelayproject"}
+];
+let pc=null, localStream=null, callType=null, callState="idle"; // idle|calling|ringing|inCall
+let facing="user", torchOn=false, callTimer=null, callStartTs=0, ringInt=null, pendingOffer=null;
+let iceRefs=[];
+
+function listenCall(){
+  roomRef.child("call").on("value",async s=>{
+    const c=s.val();
+    if(!c){ if(callState==="inCall"||callState==="calling") cleanupCall("কল শেষ"); return; }
+    if(c.from===me.role){
+      if(c.status==="rejected"&&callState==="calling") cleanupCall("কল কেটে দিয়েছে");
+      if(c.status==="ended"&&callState!=="idle") cleanupCall("কল শেষ");
+      if(c.answer&&pc&&!pc.currentRemoteDescription){
+        try{ await pc.setRemoteDescription(new RTCSessionDescription(c.answer));
+          callState="inCall"; setCallStatus("কথা হচ্ছে ❤️"); startCallTimer(); stopRing();
+        }catch(e){ console.error(e); }
+      }
+    }else{
+      if(c.status==="ringing"&&callState==="idle"&&Date.now()-c.ts<90000){
+        pendingOffer=c; callType=c.type; callState="ringing";
+        showCallScreen(true);
+        setCallStatus(c.type==="video"?"🎥 ভিডিও কল আসছে...":"📞 অডিও কল আসছে...");
+        startRing(); if(navigator.vibrate)navigator.vibrate([400,200,400,200,400]);
+        notify("আমাদের কথা ❤️","কল আসছে 📞");
+      }
+      if((c.status==="ended"||c.status==="rejected")&&callState==="ringing")
+        cleanupCall("কল শেষ");
+      if(c.status==="ended"&&callState==="inCall") cleanupCall("কল শেষ");
+    }
+  });
+}
+async function getMedia(type){
+  return navigator.mediaDevices.getUserMedia({
+    audio:{echoCancellation:true,noiseSuppression:true},
+    video:type==="video"?{facingMode:facing,width:{ideal:1280},height:{ideal:720}}:false
+  });
+}
+function newPeer(){
+  pc=new RTCPeerConnection({iceServers:ICE_SERVERS});
+  pc.ontrack=e=>{ $("remoteVideo").srcObject=e.streams[0];
+    if(callType==="video") $("callTop").style.opacity=".0"; };
+  pc.onicecandidate=e=>{
+    if(e.candidate&&roomRef)
+      roomRef.child("callIce/"+me.role).push(e.candidate.toJSON());
+  };
+  pc.onconnectionstatechange=()=>{
+    if(!pc)return;
+    if(pc.connectionState==="connected"){ setCallStatus("কথা হচ্ছে ❤️"); startCallTimer(); stopRing(); }
+    if(pc.connectionState==="disconnected") setCallStatus("নেটওয়ার্ক দুর্বল... আবার জোড়া লাগছে");
+    if(pc.connectionState==="failed") cleanupCall("কল জোড়া লাগেনি — WiFi দিয়ে আবার চেষ্টা করো");
+  };
+  return pc;
+}
+function listenIce(fromRole){
+  const ref=roomRef.child("callIce/"+fromRole);
+  iceRefs.push(ref);
+  ref.on("child_added",async s=>{
+    const cand=s.val(); if(!cand||!pc)return;
+    try{ await pc.addIceCandidate(new RTCIceCandidate(cand)); }catch(e){}
+  });
+}
+async function startCall(type){
+  if(demoMode){ toast("আগে Firebase লিংক বসাতে হবে, তারপর কল হবে"); return; }
+  if(callState!=="idle")return;
+  callType=type; callState="calling"; facing="user";
+  showCallScreen(false);
+  setCallStatus(type==="video"?"🎥 ভিডিও কল হচ্ছে...":"📞 কল হচ্ছে...");
+  try{
+    localStream=await getMedia(type);
+    $("localVideo").srcObject=localStream;
+    $("localVideo").style.display=type==="video"?"block":"none";
+    await roomRef.child("callIce").remove();
+    newPeer();
+    localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
+    listenIce(otherRole());
+    const offer=await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    await roomRef.child("call").set({
+      from:me.role,type,status:"ringing",ts:Date.now(),
+      offer:{type:offer.type,sdp:offer.sdp}
+    });
+    startRing(true);
+    setTimeout(()=>{ if(callState==="calling"){ endCall(); toast("ধরেনি — পরে আবার কল করো"); } },60000);
+  }catch(e){ console.error(e);
+    cleanupCall(e.name==="NotAllowedError"?"ক্যামেরা/মাইকের অনুমতি দাও":"কল শুরু হয়নি"); }
+}
+async function acceptCall(){
+  if(!pendingOffer)return;
+  const c=pendingOffer; pendingOffer=null; facing="user";
+  $("incomingBtns").classList.add("hidden"); $("callBtns").classList.remove("hidden");
+  setCallStatus("জোড়া লাগছে..."); stopRing();
+  try{
+    localStream=await getMedia(c.type);
+    $("localVideo").srcObject=localStream;
+    $("localVideo").style.display=c.type==="video"?"block":"none";
+    newPeer();
+    localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
+    listenIce(otherRole());
+    await pc.setRemoteDescription(new RTCSessionDescription(c.offer));
+    const answer=await pc.createAnswer();
+    await pc.setLocalDescription(answer);
+    callState="inCall";
+    await roomRef.child("call").update({
+      status:"accepted",answer:{type:answer.type,sdp:answer.sdp}
+    });
+    setCallStatus("কথা হচ্ছে ❤️"); startCallTimer();
+  }catch(e){ console.error(e);
+    cleanupCall(e.name==="NotAllowedError"?"ক্যামেরা/মাইকের অনুমতি দাও":"কল ধরা যায়নি"); }
+}
+async function endCall(){
+  if(roomRef&&callState!=="idle"){
+    try{ await roomRef.child("call").update({status:"ended",endedBy:me.role,ts:Date.now()}); }catch(e){}
+  }
+  cleanupCall("কল শেষ");
+}
+function cleanupCall(msg){
+  stopRing(); clearInterval(callTimer); callTimer=null;
+  iceRefs.forEach(r=>r.off()); iceRefs=[];
+  if(pc){ try{pc.close();}catch(e){} pc=null; }
+  if(localStream){ localStream.getTracks().forEach(t=>t.stop()); localStream=null; }
+  $("remoteVideo").srcObject=null; $("localVideo").srcObject=null;
+  $("callScreen").classList.add("hidden");
+  $("callTop").style.opacity="1";
+  callState="idle"; pendingOffer=null; torchOn=false;
+  if(msg)toast(msg);
+}
+function showCallScreen(incoming){
+  $("callScreen").classList.remove("hidden");
+  $("callName").textContent=otherNameCache||otherDefaultName();
+  $("callTop").style.opacity="1";
+  $("incomingBtns").classList.toggle("hidden",!incoming);
+  $("callBtns").classList.toggle("hidden",incoming);
+  $("localVideo").style.display="none";
+  torchOn=false; $("flashBtn").classList.add("hidden");
+  $("flashBtn").classList.remove("off"); $("flashBtn").textContent="🔦";
+  $("muteBtn").classList.remove("off"); $("muteBtn").textContent="🎤";
+  $("camBtn").classList.remove("off"); $("camBtn").textContent="🎥";
+}
+function setCallStatus(t){ $("callStatus").textContent=t; }
+function startCallTimer(){
+  if(callTimer)return; callStartTs=Date.now();
+  callTimer=setInterval(()=>{
+    const s=Math.floor((Date.now()-callStartTs)/1000);
+    const mm=String(Math.floor(s/60)).padStart(2,"0"), ss=String(s%60).padStart(2,"0");
+    if(callState==="inCall") setCallStatus("❤️ "+mm+":"+ss);
+  },1000);
+}
+function startRing(outgoing){
+  stopRing();
+  const ring=()=>{ beep(outgoing?620:880,.35); setTimeout(()=>beep(outgoing?620:880,.35),450); };
+  ring(); ringInt=setInterval(ring,2200);
+}
+function stopRing(){ clearInterval(ringInt); ringInt=null; }
+
+$("audioCallBtn").onclick=()=>startCall("audio");
+$("videoCallBtn").onclick=()=>startCall("video");
+$("acceptBtn").onclick=acceptCall;
+$("rejectBtn").onclick=async()=>{
+  if(roomRef)try{ await roomRef.child("call").update({status:"rejected",ts:Date.now()}); }catch(e){}
+  cleanupCall("কল কেটে দিলে");
+};
+$("endBtn").onclick=endCall;
+$("muteBtn").onclick=()=>{
+  if(!localStream)return;
+  const t=localStream.getAudioTracks()[0]; if(!t)return;
+  t.enabled=!t.enabled;
+  $("muteBtn").textContent=t.enabled?"🎤":"🔇";
+  $("muteBtn").classList.toggle("off",!t.enabled);
+};
+$("camBtn").onclick=()=>{
+  if(!localStream)return;
+  const t=localStream.getVideoTracks()[0];
+  if(!t){ toast("এটা অডিও কল"); return; }
+  t.enabled=!t.enabled;
+  $("camBtn").textContent=t.enabled?"🎥":"🚫";
+  $("camBtn").classList.toggle("off",!t.enabled);
+};
+$("flipBtn").onclick=async()=>{
+  if(!localStream||callType!=="video"){ toast("ভিডিও কলে ক্যামেরা ঘোরানো যায়"); return; }
+  facing=facing==="user"?"environment":"user";
+  try{
+    const ns=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing}});
+    const nt=ns.getVideoTracks()[0];
+    const sender=pc&&pc.getSenders().find(s=>s.track&&s.track.kind==="video");
+    if(sender)await sender.replaceTrack(nt);
+    localStream.getVideoTracks().forEach(t=>{t.stop();localStream.removeTrack(t);});
+    localStream.addTrack(nt); $("localVideo").srcObject=localStream;
+    torchOn=false; $("flashBtn").classList.remove("off");
+    if(facing==="environment"){
+      $("flashBtn").classList.remove("hidden");
+      toast("📷 পিছনের ক্যামেরা — ফ্ল্যাশ জ্বালাতে 🔦 চাপ দাও");
+    }else{
+      $("flashBtn").classList.add("hidden");
+      toast("🤳 সামনের ক্যামেরা");
+    }
+  }catch(e){ toast("ক্যামেরা ঘোরানো যায়নি"); }
+};
+
+$("flashBtn").onclick=async()=>{
+  if(!localStream||facing!=="environment"){ toast("আগে পিছনের ক্যামেরা দাও 🔄"); return; }
+  const track=localStream.getVideoTracks()[0];
+  if(!track){ toast("ক্যামেরা নাই"); return; }
+  const caps=track.getCapabilities?track.getCapabilities():{};
+  if(!caps.torch){ toast("এই ফোনে কল-এর মধ্যে ফ্ল্যাশ জ্বলে না"); return; }
+  try{
+    torchOn=!torchOn;
+    await track.applyConstraints({advanced:[{torch:torchOn}]});
+    $("flashBtn").textContent=torchOn?"💡":"🔦";
+    $("flashBtn").classList.toggle("off",torchOn);
+    toast(torchOn?"🔦 ফ্ল্যাশ জ্বলছে":"ফ্ল্যাশ বন্ধ");
+  }catch(e){ torchOn=false; toast("ফ্ল্যাশ জ্বালানো যায়নি"); }
+};
+
+/* ---------- Notification / Install / Settings ---------- */
+function notify(title,body){
+  if(window.AndroidBridge&&AndroidBridge.notify){ try{AndroidBridge.notify(title,body);}catch(e){} return; }
+  if(!("Notification" in window)||Notification.permission!=="granted")return;
+  if(navigator.serviceWorker&&navigator.serviceWorker.ready){
+    navigator.serviceWorker.ready.then(reg=>reg.showNotification(title,
+      {body,icon:"icon-192.png",badge:"icon-192.png",tag:"amader-kotha",renotify:true})).catch(()=>{});
+  }else{ try{ new Notification(title,{body,icon:"icon-192.png"}); }catch(e){} }
+}
+let installPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); installPrompt=e; });
+$("menuBtn").onclick=()=>{
+  $("setInfo").textContent="তুমি: "+me.name+" ("+(me.role==="husband"?"Shadhin":"Rojoni")+") • "+
+    (demoMode?"ডেমো মোড — Firebase লিংক নাই":"Firebase কানেক্ট আছে ✅")+" • Version "+APP_VERSION;
+  $("settingsModal").classList.remove("hidden");
+};
+$("closeSettings").onclick=()=>$("settingsModal").classList.add("hidden");
+$("settingsModal").addEventListener("click",e=>{ if(e.target.id==="settingsModal")e.target.classList.add("hidden"); });
+$("installBtn").onclick=async()=>{
+  if(window.AndroidBridge){ toast("✅ App already install ache"); return; }
+  if(installPrompt){ installPrompt.prompt(); await installPrompt.userChoice; installPrompt=null; }
+  else toast("ব্রাউজারের ⋮ মেনু থেকে 'Install app / Add to Home screen' চাপ দাও");
+};
+$("notifBtn").onclick=async()=>{
+  if(window.AndroidBridge){ toast("🔔 Notification chalu ache"); return; }
+  if(!("Notification" in window)){ toast("এই ব্রাউজারে নোটিফিকেশন নাই"); return; }
+  const p=await Notification.requestPermission();
+  toast(p==="granted"?"🔔 নোটিফিকেশন চালু হয়েছে":"নোটিফিকেশন অনুমতি পাওয়া যায়নি");
+};
+$("darkBtn").onclick=()=>{
+  document.body.classList.toggle("dark");
+  store.set("dark",document.body.classList.contains("dark"));
+};
+const FIREBASE_RULES=JSON.stringify({rules:{rooms:{"$room":{".read":true,".write":true}}}},null,2);
+$("copyRulesBtn").onclick=async()=>{
+  try{ await navigator.clipboard.writeText(FIREBASE_RULES);
+    toast("Rules কপি হয়েছে — Firebase > Realtime Database > Rules-এ বসিয়ে Publish করো"); }
+  catch(e){ prompt("এই Rules কপি করে Firebase-এ বসাও:",FIREBASE_RULES); }
+};
+$("logoutBtn").onclick=()=>{
+  if(!confirm("লগআউট করলে আবার কোড দিতে হবে। ঠিক আছে?"))return;
+  store.del("code"); location.reload();
+};
+
+/* ---------- Privacy: app lock, clear chat, blur ---------- */
+let lockResolve=null;
+function checkLock(){
+  return new Promise(resolve=>{
+    if(!store.get("lockpin","")){ resolve(); return; }
+    lockResolve=resolve;
+    $("lockScreen").classList.remove("hidden");
+    setTimeout(()=>$("pinInput").focus(),300);
+  });
+}
+async function tryUnlock(){
+  const pin=$("pinInput").value.trim();
+  const hash=await sha256("ak-lock::"+pin);
+  if(hash===store.get("lockpin","")){
+    $("lockScreen").classList.add("hidden"); $("pinInput").value=""; $("pinErr").textContent="";
+    if(lockResolve){ lockResolve(); lockResolve=null; }
+  }else{ $("pinErr").textContent="ভুল PIN — আবার দাও"; $("pinInput").value=""; }
+}
+$("pinBtn").onclick=tryUnlock;
+$("pinInput").addEventListener("keydown",e=>{ if(e.key==="Enter")tryUnlock(); });
+$("lockBtn").onclick=async()=>{
+  const pin=prompt("নতুন ৪-৬ সংখ্যার PIN দাও (লক তুলতে চাইলে ফাঁকা রেখে OK দাও):","");
+  if(pin===null)return;
+  if(pin.trim()===""){ store.del("lockpin"); toast("🔓 অ্যাপ লক তোলা হয়েছে"); return; }
+  if(!/^\d{4,6}$/.test(pin.trim())){ toast("PIN ৪-৬ সংখ্যার হতে হবে"); return; }
+  const again=prompt("আবার একই PIN দাও:","");
+  if(again!==pin){ toast("দুই PIN মেলেনি — আবার চেষ্টা করো"); return; }
+  store.set("lockpin",await sha256("ak-lock::"+pin.trim()));
+  toast("🔒 অ্যাপ লক চালু — পরের বার খুললে PIN লাগবে");
+};
+$("clearChatBtn").onclick=async()=>{
+  if(!confirm("সব চ্যাট, ছবি, ভয়েস দুই ফোন থেকেই মুছে যাবে। ঠিক আছে?"))return;
+  if(!confirm("সত্যিই মুছবে? এটা আর ফেরত আসবে না।"))return;
+  try{
+    if(!demoMode&&roomRef) await roomRef.child("messages").remove();
+    messages.clear(); renderMessages();
+    $("settingsModal").classList.add("hidden");
+    toast("🗑️ সব চ্যাট মুছে গেছে");
+  }catch(e){ toast("❌ মোছা যায়নি — ইন্টারনেট চেক করো"); }
+};
+document.addEventListener("visibilitychange",()=>{
+  document.body.classList.toggle("privacyBlur",document.hidden&&callState!=="inCall");
+});
+
+/* long-press diye photo save / copy bondho */
+document.addEventListener("contextmenu",e=>{
+  if(e.target.closest("#app,#callScreen,#imgViewer")) e.preventDefault();
+});
+document.addEventListener("dragstart",e=>{
+  if(e.target.closest("#app")) e.preventDefault();
+});
+
+/* service worker (install + notification) */
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+
+/* আগে সেটআপ করা থাকলে সরাসরি ঢুকে যাবে */
+(async()=>{
+  const role=store.get("role",""), name=store.get("name",""), code=store.get("code","");
+  if(role&&name&&code){
+    me={role,name,code,fb:store.get("fb","")||FIREBASE_CONFIG.databaseURL||""};
+    try{ await enterApp(); }catch(e){ console.error(e); }
+  }
+})();
+</script>
+</body>
+</html>
